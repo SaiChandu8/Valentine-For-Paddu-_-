@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Paddu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Chalet&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Chalet', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 35px 25px;
+  border-radius: 24px;
+  max-width: 420px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 2;
+  font-family: 'Chalet', sans-serif;
+}
+
+/* Wiggling letters animation */
+.wiggle {
+  display: inline-block;
+  animation: wiggle 0.8s infinite;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Sparkle letters */
+.wiggle::after {
+  content: "✨";
+  display: inline-block;
+  font-size: 0.6em;
+  margin-left: 1px;
+  animation: sparkle 1.2s infinite;
+  opacity: 0.6;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+h1 { font-size: 2.2em; margin-bottom: 10px; }
+p { font-size: 1.1em; line-height: 1.6; margin-bottom: 20px; }
+
+.pickup {
+  font-size: 1.15em;
+  font-style: italic;
+  margin: 20px 0;
+}
+
+h2 { margin-top: 20px; font-size: 1.6em; }
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.2s ease;
+  position: relative;
+  font-family: 'Chalet', sans-serif;
+}
+
+.yes { background: #ff3b6b; color: white; }
+.yes:hover { transform: scale(1.05); background: #ff1f57; }
+
+.no { background: white; color: #ff3b6b; }
+.no:hover { transform: scale(1.05); }
+
+.float, .trail, .sparkle, .emoji, .snowflake, .party {
+  position: absolute;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+}
+
+/* Big Heart Animation */
+.heart-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: heartbeat 1s infinite;
+  z-index: 10;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1.2); }
+  75% { transform: scale(1.1); }
+}
+
+.big-heart {
+  color: red;
+  font-size: 300px;
+  position: absolute;
+}
+
+.heart-message {
+  position: absolute;
+  width: 80%;
+  text-align: center;
+  font-size: 1.4em;
+  color: white;
+  font-weight: bold;
+  line-height: 1.4em;
+}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+<source src="https://cdn.pixabay.com/audio/2022/10/18/audio_7b1d8f70f2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" onclick="playMusic()">
+  <h1 id="title">Hey Paddu ❤️</h1>
+  <p>There’s something about you that makes my heart feel calm and excited at the same time.</p>
+
+  <div class="pickup" id="pickup">
+  “Paddu, your smile is my favorite place to get lost.
+  Your dimples steal my breath, your lips hold my peace,
+  and your hair feels like home.”
+  </div>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">Yes 😍</button>
+    <button class="no">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const emojis = ["❤️", "💕", "💘", "🥰", "🌸", "💖", "✨"];
+const noMessages = [
+  "Can't touch this 😜",
+  "Don't make me sad 😢",
+  "Try again 😉",
+  "Be Quick ⚡",
+  "That's too late ⏰",
+  "Keep trying 😎",
+  "You don't have any option 😏"
+];
+
+// Function to wrap each letter in a span with wiggle
+function wiggleText(element) {
+  const text = element.innerText;
+  element.innerHTML = '';
+  for (let char of text) {
+    const span = document.createElement('span');
+    span.className = 'wiggle';
+    span.innerText = char;
+    element.appendChild(span);
+  }
+}
+
+// Apply wiggle to main texts
+wiggleText(document.getElementById('title'));
+wiggleText(document.getElementById('pickup'));
+
+// Background music
+function playMusic() {
+  const audio = document.getElementById("bgm");
+  audio.play().catch(() => {});
+}
+
+// Floating hearts
+function createFloat() {
+  const el = document.createElement("div");
+  el.className = "float";
+  el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = (16 + Math.random() * 20) + "px";
+  el.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 8000);
+}
+setInterval(createFloat, 350);
+
+// Mouse & touch trails
+document.addEventListener("mousemove", (e) => {
+  const trail = document.createElement("div");
+  trail.className = "trail";
+  trail.innerText = "💓";
+  trail.style.left = e.pageX + "px";
+  trail.style.top = e.pageY + "px";
+  trail.style.fontSize = "14px";
+  trail.style.animationDuration = "2s";
+  document.body.appendChild(trail);
+  setTimeout(() => trail.remove(), 2000);
+});
+document.addEventListener("touchmove", (e) => {
+  const touch = e.touches[0];
+  const trail = document.createElement("div");
+  trail.className = "trail";
+  trail.innerText = "💓";
+  trail.style.left = touch.pageX + "px";
+  trail.style.top = touch.pageY + "px";
+  trail.style.fontSize = "16px";
+  trail.style.animationDuration = "2s";
+  document.body.appendChild(trail);
+  setTimeout(() => trail.remove(), 2000);
+});
+
+// Sparkles on Yes
+function sparkleBurst() {
+  for (let i = 0; i < 25; i++) {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerText = "✨";
+    s.style.left = (window.innerWidth / 2 + (Math.random() * 200 - 100)) + "px";
+    s.style.top = (window.innerHeight / 2 + (Math.random() * 200 - 100)) + "px";
+    s.style.fontSize = (12 + Math.random() * 16) + "px";
+    s.style.animationDuration = (2 + Math.random() * 2) + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3000);
+  }
+}
+
+// Mega playful No button
+const buttonsContainer = document.querySelector(".buttons");
+const noButton = document.querySelector(".no");
+
+noButton.addEventListener("mouseover", () => {
+  const extraButtons = document.querySelectorAll(".extraNo");
+  extraButtons.forEach(btn => btn.remove());
+  for (let i = 0; i < 35; i++) {
+    const newBtn = document.createElement("button");
+    newBtn.className = "no extraNo";
+    newBtn.innerText = noMessages[Math.floor(Math.random() * noMessages.length)];
+    buttonsContainer.appendChild(newBtn);
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    newBtn.style.position = "absolute";
+    newBtn.style.left = x + "px";
+    newBtn.style.top = y + "px";
+    setInterval(() => {
+      const nx = Math.random() * (window.innerWidth - 100);
+      const ny = Math.random() * (window.innerHeight - 50);
+      newBtn.style.left = nx + "px";
+      newBtn.style.top = ny + "px";
+    }, 800);
+  }
+  noButton.style.display = "none";
+});
+
+// Yes clicked celebration
+function yesClicked() {
+  document.body.innerHTML = `<div class="heart-container">
+      <div class="big-heart">❤️</div>
+      <div class="heart-message">You just made my heart the happiest place on earth, Paddu 💕</div>
+    </div>`;
+
+  // Background floating emojis
+  setInterval(() => {
+    const emoji = document.createElement("div");
+    emoji.className = "emoji";
+    const symbols = ["💖","💓","🌸","✨","🥰"];
+    emoji.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+    emoji.style.left = Math.random() * window.innerWidth + "px";
+    emoji.style.top = Math.random() * window.innerHeight + "px";
+    emoji.style.fontSize = (12 + Math.random()*18) + "px";
+    emoji.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(emoji);
+    setTimeout(()=>emoji.remove(), 5000);
+  }, 300);
+
+  // Snowflakes
+  setInterval(() => {
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    const flakes = ["❄️","❅","❆"];
+    snow.innerText = flakes[Math.floor(Math.random()*flakes.length)];
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.fontSize = (12 + Math.random()*16) + "px";
+    snow.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(),6000);
+  },400);
+
+  // Party pops 🎉
+  setInterval(() => {
+    const pop = document.createElement("div");
+    pop.className = "party";
+    const pops = ["🎉","🎊","🥳"];
+    pop.innerText = pops[Math.floor(Math.random()*pops.length)];
+    pop.style.left = Math.random() * window.innerWidth + "px";
+    pop.style.top = Math.random() * window.innerHeight + "px";
+    pop.style.fontSize = (16 + Math.random()*20) + "px";
+    pop.style.animationDuration = (2 + Math.random()*2) + "s";
+    document.body.appendChild(pop);
+    setTimeout(()=>pop.remove(),4000);
+  },300);
+}
+</script>
+</body>
+</html>
